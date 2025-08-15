@@ -22,7 +22,6 @@ class FetchAllCitiesSingleton {
 
     if (elapsed < DELAY_MS) {
       const waitTime = DELAY_MS - elapsed;
-      console.log(`Waiting ${waitTime / 1000}s before fetching ${country}...`);
       await delay(waitTime);
     }
 
@@ -53,7 +52,6 @@ class FetchAllCitiesSingleton {
   }
 }
 
-// Ensure a single instance
 const singletonInstance = new FetchAllCitiesSingleton();
 
 export default singletonInstance;
