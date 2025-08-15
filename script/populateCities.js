@@ -1,12 +1,12 @@
-import countries from "./country.json" assert { type: "json" };
-import { saveCitiesToDB } from "./citiesService.js";
-import fetchAllCitiesSingleton from "./getAllCitiesData.js";
+import countries from "../data/country.json" assert { type: "json" };
+import { saveCitiesToDB } from "../cityDao.js";
+import fetchAllCitiesSingleton from "../cityFetcher.js";
 
 import fs from "fs";
 import Fuse from "fuse.js";
 
 // --- load cities dataset ---
-const citiesData = JSON.parse(fs.readFileSync("./cities.json", "utf8"));
+const citiesData = JSON.parse(fs.readFileSync("./data/cities.json", "utf8"));
 
 function createCountryFuse(countryCode) {
   const countryEntry = citiesData.find(
@@ -71,5 +71,3 @@ function findCityInCountry(countryCode, cities) {
     console.log(`Saved ${validCities.length} cities for ${country.name}`);
   }
 })();
-
-

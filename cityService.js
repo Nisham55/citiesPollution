@@ -1,8 +1,19 @@
-import { updateCitiesDescription } from "./citiesService.js";
+import { updateCitiesDescription,getCitiesFromDB } from "./cityDao.js";
 import axios from "axios";
 
-export async function enrichCities(cities) {
 
+export async function fetchCity(country, pageNum, limitNum){
+  const { total, cities } = await getCitiesFromDB(country, pageNum, limitNum);
+  const enrichedCities = await enrichCities(cities);
+  return {
+    page: pageNum,
+    limit: limitNum,
+    total,
+    cities: enrichedCities
+  };
+}
+
+async function enrichCities(cities) {
   const updatedCities = await Promise.all(
     cities.map(async (city) => {
       if (!city.description) {

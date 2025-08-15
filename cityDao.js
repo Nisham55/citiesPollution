@@ -1,11 +1,8 @@
 import db from "./db.js";
-import fetchAllCitiesSingleton from "./getAllCitiesData.js";
-
 
 export function getCitiesFromDB(country, page = 1, limit = 10) {
   const offset = (page - 1) * limit;
   let totalStmt, dataStmt;
-  console.log({offset})
   if (country) {
     totalStmt = db.prepare(
       "SELECT COUNT(*) AS total FROM cities WHERE country_code = ? COLLATE NOCASE"

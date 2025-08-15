@@ -1,18 +1,11 @@
 import callApi from "./httpClient.js";
 import express from "express";
+import { fetchCity } from "./cityService.js";
+
 const app = express();
 
 app.use(express.json());
 
-// Basic route
-app.get("/", async (req, res) => {
-    const test = await callApi("/pollution?country=PL&page=1&limit=100");
-
-  return res.json(test);
-});
-
-import { getCitiesFromDB } from "./citiesService.js";
-import { enrichCities } from "./enrichCities.js";
 
 app.get("/cities", async (req, res) => {
   const { page = 1, limit = 10, country } = req.query;
@@ -24,9 +17,7 @@ app.get("/cities", async (req, res) => {
   }
 
   try {
-    const { total, cities } = await getCitiesFromDB(country, pageNum, limitNum);
-    const enrichedCities = await enrichCities(cities);
-    res.json({ total, enrichedCities });
+    return res.json(await fetchCity(country, pageNum, limitNum));
   } catch (error) {
     console.error("Error fetching cities:", error);
     res.status(500).json({ error: "Error fetching cities" });
