@@ -1,4 +1,4 @@
-import countries from "../data/country.json" assert { type: "json" };
+import countries from "../data/country.json" with { type: "json" };
 import { saveCitiesToDB } from "../cityDao.js";
 import fetchAllCitiesSingleton from "../cityFetcher.js";
 
