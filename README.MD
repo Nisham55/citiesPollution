@@ -1,6 +1,6 @@
-# Cities Population API
+# Cities pollution API
 
-This project provides an API to fetch city population and pollution data with pagination and optional country filtering.  
+This project provides an API to fetch city pollution and pollution data with pagination and optional country filtering.  
 It is designed for scenarios where city data is relatively static and API updates are infrequent.
 
 ---
